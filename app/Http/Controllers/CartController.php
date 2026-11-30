@@ -7,9 +7,15 @@ use App\Models\Promo;
 use App\Services\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class CartController extends Controller
 {
+    public function show(Cart $cart): View
+    {
+        return view('cart.show', $cart->snapshot());
+    }
+
     public function add(Request $request, Cart $cart){
         $data = $request->validate([
             'menu_id' => 'required|exists:menus,id',
@@ -52,7 +58,26 @@ class CartController extends Controller
             return redirect()->route('checkout.show');
         }
 
-        return back()->with('status', "{$menu->name} berhasil masuk keranjang");
+        $message = "{$menu->name} berhasil masuk keranjang";
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => $message,
+                'cartCount' => array_sum(array_column($cart->items(), 'qty')),
+                'remaining' => $menu->stock - $inCart - $data['qty'],
+            ]);
+        }
+
+        if ($request->boolean('return_to_menu')) {
+            $filters = collect($request->query())->only(['category', 'q'])->filter(fn ($value) => is_string($value))->all();
+
+            return redirect()->route('menu', $filters)
+                ->withFragment('menu-'.$menu->id)
+                ->with('status', $message)
+                ->with('added_menu_id', $menu->id);
+        }
+
+        return back()->with('status', $message);
     }
 
     public function update(Request $request, Cart $cart, $index) {
@@ -67,7 +92,23 @@ class CartController extends Controller
         }
 
         $cart->update((int) $index, $data['qty']);
-        return back();
+
+        if ($request->expectsJson()) {
+            $snapshot = $cart->snapshot();
+            $line = collect($snapshot['lines'])->firstWhere('index', (int) $index);
+
+            return response()->json([
+                'qty' => $line['qty'],
+                'lineTotal' => $line['subtotal'],
+                'cartCount' => $snapshot['cartCount'],
+                'total' => $snapshot['subtotal'] - $snapshot['discount'],
+                'summary' => view('cart.summary-values', $snapshot)->render(),
+                'stock' => view('cart.stock-notice', $snapshot)->render(),
+                'canCheckout' => empty($snapshot['issues']),
+            ]);
+        }
+
+        return back()->withFragment('cart-item-'.$index)->with('updated_cart_line', (int) $index);
     }
 
     public function remove(Cart $cart, $index){
@@ -79,15 +120,15 @@ class CartController extends Controller
         $request->validate(['code' => 'required|string']);
         $promo = Promo::where('code', strtoupper($request->code))->first();
         if(!$promo){
-            throw ValidationException::withMessages(['code' => 'Kode promo tidak valid']);
+            throw ValidationException::withMessages(['code' => 'Kode promo tidak valid'])->redirectTo(route('cart.show').'#promo-code');
         }
 
         if ($cart->subtotal() < $promo->min_spend){
             $min = number_format($promo->min_spend, 0, ',', '.');
-            throw ValidationException::withMessages(['code' => "Belanja minimal Rp{$min}"]);
+            throw ValidationException::withMessages(['code' => "Belanja minimal Rp{$min}"])->redirectTo(route('cart.show').'#promo-code');
         }
         
         session(['promo_code' => $promo->code]);
-        return back()->with('status', 'Promo berhasil dipasang');
+        return back()->withFragment('promo-code')->with('status', 'Promo berhasil dipasang')->with('promo_applied', true);
     }
 }

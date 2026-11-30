@@ -15,18 +15,13 @@ class CheckoutController extends Controller
     const DELIVERY_FEE = 10000;
 
     public function show(Cart $cart){
-        $lines = $cart->lines();
-        if(empty($lines)){
-            return redirect()->route('menu');
+        $snapshot = $cart->snapshot();
+
+        if (empty($snapshot['lines']) || $snapshot['issues']) {
+            return redirect()->route('cart.show');
         }
-        
-        return view('checkout.show', [
-            'lines' => $lines,
-            'subtotal' => $cart->subtotal(),
-            'promo' => $cart->promo(),
-            'deliveryFee' => self::DELIVERY_FEE,
-            'issues' => $cart->stockIssues()
-        ]);
+
+        return view('checkout.show', $snapshot);
     }
 
     public function store(Request $request, Cart $cart){
@@ -99,7 +94,7 @@ class CheckoutController extends Controller
 
             $order->payment()->create([
                 'method' => $data['method'],
-                'status' => 'paid'
+                'status' => 'pending'
             ]);
 
             foreach ($needs as $menuId => $qty){

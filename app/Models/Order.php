@@ -7,6 +7,30 @@ use Illuminate\Support\Str;
 
 class Order extends Model
 {
+    public const STATUS_LABELS = [
+        'new' => 'Pesanan diterima',
+        'processing' => 'Pesanan sedang dibuat',
+        'ready' => 'Pesanan siap disajikan',
+        'done' => 'Pesanan selesai',
+    ];
+
+    public const NEXT_STATUS = [
+        'new' => 'processing',
+        'processing' => 'ready',
+        'ready' => 'done',
+    ];
+
+    public const TYPE_LABELS = [
+        'pickup' => 'Ambil sendiri',
+        'dine_in' => 'Makan di tempat',
+        'delivery' => 'Antar',
+    ];
+
+    public function events()
+    {
+        return $this->hasMany(OrderEvent::class)->orderByDesc('id');
+    }
+
     protected $fillable = ['order_code', 'sales_channel_id', 'promo_id',
                             'cust_name', 'cust_phone', 'type', 'status', 'total'];
                             

@@ -66,9 +66,25 @@ class Cart{
         return $lines;
     }
 
-    public function stockIssues(){
+    public function snapshot(): array
+    {
+        $lines = $this->lines();
+        $subtotal = array_sum(array_column($lines, 'subtotal'));
+        $promo = $this->promo();
+
+        return [
+            'lines' => $lines,
+            'subtotal' => $subtotal,
+            'discount' => $this->discount($subtotal),
+            'promo' => $promo,
+            'issues' => $this->stockIssues($lines),
+            'cartCount' => array_sum(array_column($lines, 'qty')),
+        ];
+    }
+
+    public function stockIssues(?array $lines = null){
         $issues = [];
-        $grouped = collect($this->lines())->groupBy(fn ($line) => $line['menu']->id);
+        $grouped = collect($lines ?? $this->lines())->groupBy(fn ($line) => $line['menu']->id);
         
         foreach($grouped as $lines) {
             $menu = $lines->first()['menu'];

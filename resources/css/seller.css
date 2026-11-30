@@ -1,0 +1,55 @@
+.seller-login { max-width: 32rem; margin: clamp(1rem, 5vw, 3rem) auto; }
+.seller-login h1, .seller-heading h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.seller-login .order-form > .button { justify-self: start; }
+
+.seller-nav { flex-wrap: wrap; justify-content: flex-end; }
+.seller-nav .text-link { font-size: .9rem; white-space: nowrap; }
+
+.seller-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.seller-queue, .seller-order-actions {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.seller-queue { padding: 0; list-style: none; }
+
+.seller-queue__item {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1.5fr) minmax(13rem, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+}
+
+.seller-queue__code { font-size: 1.45rem; overflow-wrap: anywhere; }
+.seller-queue__total { font-weight: 750; }
+
+.seller-statuses, .seller-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.seller-pagination { margin-top: var(--space-3); }
+.seller-cash-form { margin-block: var(--space-2); }
+
+.seller-event {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border-subtle);
+}
+
+@media (max-width: 52rem) {
+    .seller-queue__item { grid-template-columns: minmax(0, 1fr) auto; }
+    .seller-queue__item > :is(:first-child, .seller-statuses) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 38rem) {
+    .seller-queue__item { padding-inline: var(--space-3); }
+}
