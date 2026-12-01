@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Menu;
+use App\Services\Cart;
 use Illuminate\Http\Request;
 
 class MenuController extends Controller
 {
-    public function index(Request $request){
+    public function index(Request $request, Cart $cart){
         $categoryId = $request->query('category');
         $search = $request->query('q');
 
@@ -20,6 +21,15 @@ class MenuController extends Controller
             ->orderBy('id')
             ->get();
 
-        return view('menu.index', compact('menus', 'categories', 'categoryId', 'search'));
+        return view('menu.index', [
+            'menus' => $menus,
+            'categories' => $categories,
+            'categoryId' => $categoryId,
+            'search' => $search,
+            'cartLines' => $cart->lines(),
+            'cartCount' => collect($cart->items())->sum('qty'),
+            'cartSubtotal' => $cart->subtotal(),
+            'promo' => $cart->promo()
+            ]);
     }
 }
