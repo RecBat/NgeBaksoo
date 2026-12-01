@@ -8,8 +8,16 @@ use Illuminate\Support\Str;
 class Order extends Model
 {
     protected $fillable = ['order_code', 'sales_channel_id', 'promo_id',
-                            'cust_name', 'cust_phone', 'type', 'status', 'total'];
+                            'cust_name', 'cust_phone', 'type', 'status', 'total',
+                            'used_reward', 'queue_date', 'queue_number', 'address'];
                             
+    public function casts(){
+        return [
+            'used_reward' => 'boolean',
+            'queue_date' => 'date:Y-m-d',
+        ];
+    }
+    
     public function salesChannel(){
         return $this->belongsTo(SalesChannel::class);
     }
@@ -28,6 +36,15 @@ class Order extends Model
 
     public function reviews(){
         return $this->hasMany(Review::class);
+    }
+
+    public function loyalty(){
+        return $this->belongsTo(Loyalty::class, 'cust_phone', 'cust_phone');
+    }
+
+    public function getQueueLabelAttribute(){
+        return $this->queue_number ?
+            'A-'.str_pad($this->queue_number, 3, '0', STR_PAD_LEFT) : null;
     }
 
     public static function booted(){

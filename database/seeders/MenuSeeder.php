@@ -30,7 +30,7 @@ class MenuSeeder extends Seeder
                 'Sangat pedas' => 0
             ]],
             ['Extra Topping', false, true, [
-                'Telur rebur' => 5000,
+                'Telur rebus' => 5000,
                 'Pangsit goreng' => 4000,
                 'Tetelan' => 5000,
                 'Bakso urat kecil' => 3000,
@@ -59,7 +59,7 @@ class MenuSeeder extends Seeder
             ['Bakso Telur', 'Bakso', 22000, 30, 'Bakso isi telur puyuh utuh', $topping],
             ['Paket Hemat Berdua', 'Paket', 38000, 20, '1 mangkuk bakso urat dan 1 mangkuk bakso polos', $topping],
             ['Paket Hemat Single', 'Paket', 23000, 25, '1 mangkuk bakso (polos/urat) dan 1 teh', $topping],
-            ['Pangsit Goreng (5 pcs)', 'Extra Topping', 10000, 45, '5 pcs pangsit gorang yang renyah', []],
+            ['Pangsit Goreng (5 pcs)', 'Extra Topping', 10000, 45, '5 pcs pangsit goreng yang renyah', []],
             ['Kerupuk Keriting', 'Extra Topping', 5000, 100, '1 bungkus kecil kerupuk', []],
             ['Teh', 'Minuman', 5000, 100, 'Teh segar dengan gula sesuai selera', $drink],
             ['Es Jeruk', 'Minuman', 10000, 40, 'Jeruk peras segar', $drink],

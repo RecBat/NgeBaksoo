@@ -17,11 +17,17 @@ return new class extends Migration
             $table->foreignId('sales_channel_id')->constrained()->restrictOnDelete();
             $table->foreignId('promo_id')->nullable()->constrained()->nullOnDelete();
             $table->string('cust_name');
-            $table->string('cust_phone')->nullable();
+            $table->string('cust_phone');
             $table->string('type');
             $table->string('status')->default('new');
+            $table->boolean('used_reward')->default(false);
             $table->unsignedInteger('total');
+            $table->text('address')->nullable();
+            $table->date('queue_date')->nullable();
+            $table->unsignedInteger('queue_number')->nullable();
             $table->timestamps();
+
+            $table->unique(['queue_date', 'queue_number']);
         });
     }
 

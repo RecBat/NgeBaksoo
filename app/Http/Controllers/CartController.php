@@ -15,12 +15,13 @@ class CartController extends Controller
             'menu_id' => 'required|exists:menus,id',
             'qty' => 'required|integer|min:1',
             'choices' => 'nullable|array',
-            'choices.*' => 'integer',
+            'choices.*' => 'nullable',
             'note' => 'nullable|string|max:255'
         ]);
 
         $menu = Menu::with('optionGroups.choices')->findOrFail($data['menu_id']);
-        $chosen = collect($data['choices'] ?? [])->map(fn ($id) => (int) $id)->unique();
+        $chosen = collect($data['choices'] ?? [])->flatten()
+            ->map(fn ($id) => (int) $id)->filter()->unique();
 
         $validIds = $menu->optionGroups->flatMap(fn ($g) => $g->choices->pluck('id'));
         if ($chosen->diff($validIds)->isNotEmpty()){
