@@ -1,0 +1,51 @@
+:root {
+    /* Canonical palette */
+    --palette-merah-sambal: #C62F1B;
+    --palette-merah-sambal-dark: #A72515;
+    --palette-merah-sambal-soft: #FBE9E5;
+    --palette-hijau-daun-bawang: #2F7A3B;
+    --palette-kuning-kuah: #E7A12C;
+    --palette-kuning-kuah-soft: #FFF2D6;
+    --palette-cokelat-tua: #2A1F17;
+    --palette-cokelat-tua-muted: #66574C;
+    --palette-cokelat-tua-border: #8C786A;
+    --palette-putih-mangkuk: #F5F6F0;
+    --palette-putih-mangkuk-light: #FCFCF9;
+    --palette-putih-mangkuk-dark: #EBECE4;
+    --palette-putih-mangkuk-border: #DFDFD3;
+
+    /* Storefront roles */
+    --color-surface-page: var(--palette-putih-mangkuk);
+    --color-surface-card: var(--palette-putih-mangkuk-light);
+    --color-surface-recessed: var(--palette-putih-mangkuk-dark);
+    --color-surface-accent: var(--palette-kuning-kuah-soft);
+    --color-text-default: var(--palette-cokelat-tua);
+    --color-text-muted: var(--palette-cokelat-tua-muted);
+    --color-text-brand: var(--palette-merah-sambal);
+    --color-border-control: var(--palette-cokelat-tua-border);
+    --color-border-subtle: var(--palette-putih-mangkuk-border);
+    --color-focus-ring: var(--palette-cokelat-tua);
+    --color-action-primary-bg: var(--palette-merah-sambal);
+    --color-action-primary-bg-hover: var(--palette-merah-sambal-dark);
+    --color-action-primary-text: var(--palette-putih-mangkuk);
+    --color-action-secondary-text: var(--palette-cokelat-tua);
+    --color-action-secondary-border: var(--palette-cokelat-tua);
+    --color-status-success-bg: var(--palette-hijau-daun-bawang);
+    --color-status-success-text: var(--palette-putih-mangkuk);
+    --color-status-warning-bg: var(--palette-kuning-kuah);
+    --color-status-warning-bg-soft: var(--palette-kuning-kuah-soft);
+    --color-status-warning-text: var(--palette-cokelat-tua);
+    --color-status-error-bg: var(--palette-merah-sambal-soft);
+    --color-status-error-text: var(--palette-merah-sambal);
+    --color-status-error-text-on-soft: var(--palette-merah-sambal-dark);
+
+    --font-heading: Georgia, 'Times New Roman', serif;
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-6: 4rem;
+    --radius-sm: .5rem;
+    --radius-md: .9rem;
+    --radius-lg: 1.35rem;
+}

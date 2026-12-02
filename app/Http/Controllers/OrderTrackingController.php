@@ -12,14 +12,18 @@ class OrderTrackingController extends Controller
     public function show(Order $order, LoyaltyService $loyalty, QueueService $queue){
         $order->load('details.menu', 'details.orderCustomizations', 'payment', 'salesChannel', 'reviews');
         
-        return view('order.show', [
-            'order' => $order,
-            'statuses' => [
+        $statuses = $order->status === 'cancelled'
+            ? ['cancelled' => 'Pesanan dibatalkan']
+            : [
                 'new' => 'Pesanan diterima',
                 'processing' => 'Pesanan sedang dibuat',
                 'ready' => 'Pesanan siap disajikan',
                 'done' => 'Pesanan selesai'
-            ],
+            ];
+
+        return view('order.show', [
+            'order' => $order,
+            'statuses' => $statuses,
             'reviewedMenuIds' => $order->reviews->pluck('menu_id'),
             'stamps' => $loyalty->stamps($order->cust_phone),
             'targetStamps' => LoyaltyService::TARGET,

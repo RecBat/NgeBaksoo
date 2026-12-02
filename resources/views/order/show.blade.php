@@ -1,0 +1,59 @@
+@php
+    $reviewItems = $order->status === 'done'
+        ? $order->details->filter(fn ($item) => $item->menu !== null)->unique('menu_id')
+        : collect();
+    $reviewsByMenu = $order->reviews->keyBy('menu_id');
+    $reviewableItems = $reviewItems->whereNotIn('menu_id', $reviewedMenuIds);
+    $submittedMenuId = old('menu_id');
+    $activeReviewId = $errors->any() && is_scalar($submittedMenuId) && ctype_digit((string) $submittedMenuId)
+        && $reviewableItems->contains('menu_id', (int) $submittedMenuId)
+        ? (int) $submittedMenuId
+        : null;
+@endphp
+
+<x-layout title="Status pesanan" :cart-count="$cartCount"
+    :inline-errors="$activeReviewId !== null ? ['menu_id', 'rating', 'comment'] : []">
+    <div class="order-page">
+        <header class="order-page__heading">
+            <p class="section-caption">Pesanan {{ $order->order_code }}</p>
+            <h1>Status pesanan</h1>
+            <p class="section-caption">
+                {{ \App\Models\Order::TYPE_LABELS[$order->type] ?? 'Jenis pesanan belum tersedia' }}
+                · <x-order-time :value="$order->created_at" />
+            </p>
+            <p class="section-caption">Simpan halaman ini untuk melihat perkembangan pesananmu.</p>
+        </header>
+
+        <div class="cart-layout">
+            <section class="panel order-summary" aria-labelledby="order-status-title">
+                <h2 id="order-status-title">{{ $statuses[$order->status] ?? 'Status belum tersedia' }}</h2>
+                <x-order-progress :statuses="$statuses" :current="$order->status" />
+                @if ($order->payment?->status === 'paid')
+                    <p class="section-caption">Pembayaran diterima.</p>
+                @elseif ($order->payment?->status === 'pending')
+                    <p class="section-caption">Menunggu pembayaran{{ $order->payment->method === 'cash' ? ' di tempat' : '' }}.</p>
+                @endif
+                @if ($reviewableItems->isNotEmpty())
+                    <x-button href="#ulasan-pesanan">Beri ulasan</x-button>
+                @endif
+            </section>
+
+            <section class="panel order-summary" aria-labelledby="placed-order-summary">
+                <h2 id="placed-order-summary">Ringkasan pesanan</h2>
+                <ul class="order-lines">
+                    @foreach ($order->details as $detail)
+                        <x-order-line :name="$detail->menu?->name ?? 'Menu'" :quantity="$detail->qty"
+                            :amount="$detail->price * $detail->qty" :choices="$detail->orderCustomizations->pluck('name')->all()" />
+                    @endforeach
+                </ul>
+
+                <p class="order-paid-total"><strong>Total pesanan</strong> <x-price :amount="$order->total" /></p>
+                <x-button variant="secondary" :href="route('menu').'#daftar-menu'">Kembali ke menu</x-button>
+            </section>
+        </div>
+
+        @if ($reviewItems->isNotEmpty())
+            @include('order.reviews')
+        @endif
+    </div>
+</x-layout>

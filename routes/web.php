@@ -33,6 +33,10 @@ Route::get('/order/{order}/status', [OrderTrackingController::class, 'status'])-
 // Loyalty
 Route::get('/loyalty', [LoyaltyController::class, 'show'])->name('loyalty.show')->middleware('throttle:30,1');
 
+// Menu dan Cart
+Route::get('/menu/{menu}', [MenuController::class, 'show'])->name('menu.show');
+Route::get('/cart', [CartController::class, 'show'])->name('cart.show');
+
 // Admin
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');

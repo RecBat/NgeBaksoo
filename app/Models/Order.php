@@ -10,7 +10,13 @@ class Order extends Model
     protected $fillable = ['order_code', 'sales_channel_id', 'promo_id',
                             'cust_name', 'cust_phone', 'type', 'status', 'total',
                             'used_reward', 'queue_date', 'queue_number', 'address'];
-                            
+    
+    public const TYPE_LABELS = [
+        'pickup' => 'Ambil sendiri',
+        'dine_in' => 'Makan di tempat',
+        'delivery' => 'Antar'
+    ];
+    
     public function casts(){
         return [
             'used_reward' => 'boolean',
