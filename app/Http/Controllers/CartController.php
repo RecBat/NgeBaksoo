@@ -10,6 +10,23 @@ use Illuminate\Validation\ValidationException;
 
 class CartController extends Controller
 {
+    private function count(Cart $cart): int
+    {
+        return (int) collect($cart->items())->sum('qty');
+    }
+
+    public function show(Cart $cart){
+        $subtotal = $cart->subtotal();
+
+        return view('cart.show', [
+            'lines' => $cart->lines(),
+            'subtotal' => $subtotal,
+            'promo' => $cart->promo(),
+            'discount' => $cart->discount($subtotal),
+            'issues' => $cart->stockIssues(),
+        ]);
+    }
+
     public function add(Request $request, Cart $cart){
         $data = $request->validate([
             'menu_id' => 'required|exists:menus,id',
@@ -49,11 +66,29 @@ class CartController extends Controller
 
         $cart->add($menu, $data['qty'], $chosen->values()->all(), $data['note'] ?? null);
 
+        $message = "{$menu->name} berhasil masuk keranjang";
+
+        if($request->wantsJson()){
+            return response()->json([
+                'message' => $message,
+                'cartCount' => $this->count($cart),
+                'remaining' => max(0, $menu->stock - ($inCart + $data['qty'])),
+            ]);
+        }
+
         if($request->boolean('buy_now')){
             return redirect()->route('checkout.show');
         }
 
-        return back()->with('status', "{$menu->name} berhasil masuk keranjang");
+        if($request->boolean('return_to_menu')){
+            return redirect()
+                ->route('menu', array_filter($request->only(['category', 'q']), fn ($v) => $v !== null && $v !== ''))
+                ->withFragment('menu-'.$menu->id)
+                ->with('added_menu_id', $menu->id)
+                ->with('status', $message);
+        }
+
+        return back()->with('status', $message);
     }
 
     public function update(Request $request, Cart $cart, $index) {
@@ -68,6 +103,26 @@ class CartController extends Controller
         }
 
         $cart->update((int) $index, $data['qty']);
+        
+        if($request->wantsJson()){
+            $subtotal = $cart->subtotal();
+            $issues = $cart->stockIssues();
+            $line = collect($cart->lines())->firstWhere('index', (int) $index);
+
+            return response()->json([
+                'qty' => (int) $data['qty'],
+                'lineTotal' => $line['subtotal'] ?? 0,
+                'cartCount' => $this->count($cart),
+                'summary' => view('cart.summary-values', [
+                    'subtotal' => $subtotal,
+                    'discount' => $cart->discount($subtotal),
+                    'promo' => $cart->promo(),
+                ])->render(),
+                'stock' => view('cart.stock-notice', ['issues' => $issues])->render(),
+                'canCheckout' => empty($issues),
+            ]);
+        }
+        
         return back();
     }
 

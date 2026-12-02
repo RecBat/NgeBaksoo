@@ -1,0 +1,93 @@
+.order-page__heading { margin-block: var(--space-2) var(--space-4); }
+.order-page__heading h1 { margin-top: var(--space-2); }
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+}
+
+.order-form, .order-summary {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.order-form h2, .order-summary h2 { font-size: 1.65rem; }
+
+.order-lines {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+}
+
+.order-line, .order-totals > div, .order-paid-total {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.order-line { align-items: start; }
+.order-line > .price { font-weight: 650; }
+.order-totals { margin-top: var(--space-3); }
+.order-totals > div { padding-block: var(--space-1); }
+
+.order-totals .order-totals__total, .order-paid-total {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border-subtle);
+    font-weight: 800;
+}
+
+.order-status-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-inline-start: 1.5rem;
+    color: var(--color-text-muted);
+}
+
+.order-status-list [aria-current] {
+    color: var(--color-text-default);
+    font-weight: 750;
+}
+
+@media (max-width: 52rem) {
+    .cart-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 38rem) {
+    .order-form, .order-summary { padding: var(--space-3); }
+}
+
+.order-reviews {
+    margin-top: var(--space-4);
+    scroll-margin-top: var(--space-3);
+}
+
+.order-review {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.order-review + .order-review {
+    border-top: 1px solid var(--color-border-subtle);
+    padding-top: var(--space-3);
+}
+
+.order-review__result {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.review-form {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 35rem;
+}
+
+.review-form > .button { justify-self: start; }

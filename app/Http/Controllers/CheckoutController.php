@@ -29,7 +29,8 @@ class CheckoutController extends Controller
             'subtotal' => $cart->subtotal(),
             'promo' => $cart->promo(),
             'deliveryFee' => self::DELIVERY_FEE,
-            'issues' => $cart->stockIssues()
+            'issues' => $cart->stockIssues(),
+            'discount' => $cart->discount($cart->subtotal())
         ]);
     }
 

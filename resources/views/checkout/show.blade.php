@@ -1,0 +1,66 @@
+<x-layout title="Pembayaran" :cart-count="$cartCount" :inline-errors="['cust_name', 'cust_phone', 'type']">
+    <div class="order-page">
+        <header class="order-page__heading">
+            <a class="text-link" href="{{ route('cart.show') }}">← Kembali ke keranjang</a>
+            <h1>Pembayaran</h1>
+        </header>
+
+        <div class="cart-layout">
+            <form method="post" action="{{ route('checkout.store') }}" id="checkout-form" class="panel order-form">
+                @csrf
+                <input type="hidden" name="method" value="cash">
+
+                <h2>Detail pesanan</h2>
+
+                <div class="form-field">
+                    <label for="checkout-name">Nama</label>
+                    <input class="field" id="checkout-name" name="cust_name" autocomplete="name" maxlength="255" required
+                        value="{{ is_string(old('cust_name')) ? old('cust_name') : '' }}"
+                        @error('cust_name') aria-invalid="true" aria-describedby="checkout-name-error" @enderror>
+                    <x-field-error name="cust_name" id="checkout-name-error" />
+                </div>
+
+                <div class="form-field">
+                    <label for="checkout-phone">Nomor telepon</label>
+                    <input class="field" id="checkout-phone" name="cust_phone" type="tel" autocomplete="tel" maxlength="20" required
+                        value="{{ is_string(old('cust_phone')) ? old('cust_phone') : '' }}"
+                        @error('cust_phone') aria-invalid="true" aria-describedby="checkout-phone-error" @enderror>
+                    <x-field-error name="cust_phone" id="checkout-phone-error" />
+                </div>
+
+                <fieldset class="option-group" @error('type') aria-describedby="checkout-type-error" @enderror>
+                    <legend>Cara menerima pesanan</legend>
+                    <label class="choice">
+                        <input type="radio" name="type" value="pickup" @checked(old('type') === 'pickup') required>
+                        <span>Ambil sendiri</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="type" value="dine_in" @checked(old('type') === 'dine_in') required>
+                        <span>Makan di tempat</span>
+                    </label>
+                    <x-field-error name="type" id="checkout-type-error" />
+                </fieldset>
+
+                <div>
+                    <p><strong>Bayar di tempat</strong></p>
+                    <p class="section-caption">Pembayaran tunai dilakukan saat pengambilan atau makan di tempat.</p>
+                </div>
+
+            </form>
+
+            <aside class="panel order-summary" aria-labelledby="checkout-summary">
+                <h2 id="checkout-summary">Ringkasan pesanan</h2>
+
+                <ul class="order-lines">
+                    @foreach ($lines as $line)
+                        <x-order-line :name="$line['menu']->name" :quantity="$line['qty']" :amount="$line['subtotal']"
+                            :choices="$line['choices']->pluck('name')->all()" :note="$line['note']" />
+                    @endforeach
+                </ul>
+
+                <x-order-totals :subtotal="$subtotal" :discount="$discount" label="Total pembayaran" />
+                <x-button type="submit" form="checkout-form">Buat pesanan</x-button>
+            </aside>
+        </div>
+    </div>
+</x-layout>
