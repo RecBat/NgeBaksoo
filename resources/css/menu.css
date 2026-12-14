@@ -190,3 +190,8 @@
 .storefront-dialog .item-page__heading :is(h1, h2) { font-size: clamp(1.85rem, 5vw, 3rem); }
 
 .storefront-dialog #item-title:focus { outline: none; }
+
+.menu-card--soldout .menu-card__image {
+    filter: grayscale(1);
+    opacity: .6;
+}

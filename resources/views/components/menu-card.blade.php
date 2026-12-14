@@ -2,9 +2,14 @@
 
 @php($available = max(0, $menu->stock - $inCart))
 
-<article class="panel menu-card" id="menu-{{ $menu->id }}" tabindex="-1" aria-labelledby="menu-name-{{ $menu->id }}">
+<article class="panel menu-card {{ $menu->stock <= 0 ? 'menu-card--soldout' : '' }}" id="menu-{{ $menu->id }}" tabindex="-1" aria-labelledby="menu-name-{{ $menu->id }}">
     @if ((int) session('added_menu_id') === $menu->id)
         <x-item-added-notice class="menu-card__notice" :message="session('status')" />
+    @endif
+        
+    @if ($menu->image)
+        <img class="menu-card__image" src="{{ asset('storage/'.$menu->image) }}"
+            alt="Foto {{ $menu->name }}" loading="lazy" width="320" height="240">
     @endif
 
     <div class="menu-card__body">
@@ -13,7 +18,7 @@
             @if ($menu->stock <= 0)
                 <x-status-badge>Habis</x-status-badge>
             @elseif ($menu->stock <= 5)
-                <x-status-badge variant="warning">Stok tipis</x-status-badge>
+                <x-status-badge variant="warning">Sisa {{ $menu->stock }}</x-status-badge>
             @endif
         </div>
 
