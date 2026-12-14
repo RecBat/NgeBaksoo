@@ -8,7 +8,7 @@
     }
 @endphp
 
-<x-layout title="Pembayaran" :cart-count="$cartCount" :inline-errors="['cust_name', 'cust_phone', 'type', 'address']">
+<x-layout title="Pembayaran" :cart-count="$cartCount" :inline-errors="['cust_name', 'cust_phone', 'type', 'address', 'method']">
     <div class="order-page">
         <header class="order-page__heading">
             <a class="text-link" href="{{ route('cart.show') }}">← Kembali ke keranjang</a>
@@ -18,7 +18,6 @@
         <div class="cart-layout">
             <form method="post" action="{{ route('checkout.store') }}" id="checkout-form" class="panel order-form">
                 @csrf
-                <input type="hidden" name="method" value="cash">
 
                 <h2>Detail pesanan</h2>
 
@@ -76,10 +75,52 @@
                     <x-field-error name="address" id="checkout-address-error" />
                 </div>
 
-                <div>
-                    <p><strong>Bayar di tempat</strong></p>
-                    <p class="section-caption">Pembayaran tunai dilakukan saat pengambilan, makan di tempat, atau saat pesanan tiba di alamatmu.</p>
+            @php
+                $methods = [
+                    'qris' => ['QRIS', 'Bayar lewat e-wallet atau aplikasi bank yang mendukung QRIS.'],
+                    'transfer' => ['Transfer bank', 'Bayar lewat transfer antarbank atau mobile banking.'],
+                    'cash' => ['Tunai', 'Bayar di tempat saat pengambilan, makan di tempat, atau saat pesanan tiba di alamatmu.'],
+                ];
+                $selectedMethod = array_key_exists((string) old('method'), $methods) ? old('method') : 'cash';
+            @endphp
+
+            {{-- Radio ada di dalam dialog tapi tetap bagian form; tanpa JS, pilihan awal (tunai) ikut terkirim. --}}
+            <x-dialog label="Metode pembayaran" data-payment-dialog>
+                <div class="payment-step">
+                    <h2 id="payment-title" tabindex="-1">Pilih metode pembayaran</h2>
+                    <p class="section-caption">Total pembayaran <strong data-payment-total></strong></p>
+
+                    <fieldset class="option-group payment-methods" aria-labelledby="payment-title">
+                        @foreach ($methods as $value => [$name, $caption])
+                            <label class="choice payment-method">
+                                <input type="radio" name="method" value="{{ $value }}" @checked($selectedMethod === $value)>
+                                <span>
+                                    <strong>{{ $name }}</strong>
+                                    <span class="section-caption">{{ $caption }}</span>
+                                </span>
+                            </label>
+                        @endforeach
+                    </fieldset>
+                        <div class="payment-detail" data-payment-detail="qris" hidden>
+                            <div class="payment-qr" data-dummy-qr role="img" aria-label="Contoh kode QRIS"></div>
+                            <p class="section-caption">Scan dengan e-wallet atau aplikasi bank. QR ini hanya contoh, bukan untuk pembayaran sungguhan.</p>
+                        </div>
+
+                        <div class="payment-detail" data-payment-detail="transfer" hidden>
+                            <dl class="payment-account">
+                                <div><dt>Bank</dt><dd>Bank Contoh</dd></div>
+                                <div><dt>Nomor rekening</dt><dd>1234 5678 90</dd></div>
+                                <div><dt>Atas nama</dt><dd>NgeBaksoo</dd></div>
+                            </dl>
+                            <p class="section-caption">Nomor rekening ini hanya contoh, bukan untuk pembayaran sungguhan.</p>
+                        </div>                    
+                    <x-button type="submit" data-payment-confirm>Konfirmasi pesanan</x-button>
                 </div>
+            </x-dialog>
+
+            @error('method')
+                <p class="field-error" role="alert">Pilih metode pembayaran terlebih dulu.</p>
+            @enderror
 
             </form>
 

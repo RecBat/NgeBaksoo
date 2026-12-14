@@ -91,3 +91,57 @@
 }
 
 .review-form > .button { justify-self: start; }
+
+.payment-step {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-3) var(--space-4);
+}
+
+.payment-step h2:focus { outline: none; }
+.payment-step > .button { justify-self: stretch; }
+
+.payment-methods {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.payment-method {
+    align-items: flex-start;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-card);
+}
+
+.payment-method input { margin-top: .2rem; }
+.payment-method .section-caption { display: block; font-size: .85rem; }
+.payment-method:has(input:checked) {
+    border-color: var(--color-action-primary-bg);
+    background: var(--color-surface-accent);
+}
+.payment-method:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.payment-detail {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: 1px dashed var(--color-border-control);
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+/* .payment-detail memakai display:grid, jadi atribut hidden perlu ditegaskan */
+.payment-detail[hidden] { display: none; }
+
+.payment-qr { width: 11rem; max-width: 100%; border: 1px solid var(--color-border-subtle); }
+.payment-qr svg { display: block; width: 100%; height: auto; }
+
+.payment-account { display: grid; gap: var(--space-1); width: 100%; margin: 0; text-align: left; }
+.payment-account > div { display: flex; justify-content: space-between; gap: var(--space-2); }
+.payment-account dt { color: var(--color-text-muted); }
+.payment-account dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }

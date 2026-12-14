@@ -27,9 +27,18 @@ Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.sho
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
 // Order
+
+// Order
 Route::get('/order/{order}', [OrderTrackingController::class, 'show'])->name('order.show');
+
+Route::post('/order/{order}/payment/confirm', [OrderTrackingController::class, 'confirmPayment'])
+    ->name('order.payment.confirm');
+
 Route::post('/order/{order}/review', [ReviewController::class, 'store'])->name('review.store');
-Route::get('/order/{order}/status', [OrderTrackingController::class, 'status'])->middleware('throttle:60,1')->name('order.status');
+
+Route::get('/order/{order}/status', [OrderTrackingController::class, 'status'])
+    ->middleware('throttle:60,1')
+    ->name('order.status');
 
 // Layar antrian
 Route::get('/antrian', [QueueBoardController::class, 'show'])->name('queue.board');
@@ -49,6 +58,8 @@ Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throt
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function (){
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     
+    Route::get('/antrian', [QueueBoardController::class, 'admin'])->name('queue');
+
     Route::get('/order', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::patch('/order/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
 
