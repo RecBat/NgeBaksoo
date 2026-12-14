@@ -33,6 +33,25 @@
                 @elseif ($order->payment?->status === 'pending')
                     <p class="section-caption">Menunggu pembayaran{{ $order->payment->method === 'cash' ? ' di tempat' : '' }}.</p>
                 @endif
+                                @if ($order->status !== 'cancelled')
+                    <div class="order-stamps">
+                        <h3>Kartu stempel</h3>
+                        <x-stamp-card :stamps="$stamps" :target="$targetStamps" />
+                        <p class="section-caption">
+                            @if ($order->status === 'done')
+                                Pesanan ini sudah menambah 1 stempel. Stempelmu sekarang {{ $stamps }} dari {{ $targetStamps }}.
+                            @else
+                                Selesaikan pesanan ini untuk mendapat 1 stempel. Stempelmu saat ini {{ $stamps }} dari {{ $targetStamps }}.
+                            @endif
+                            @if ($stamps >= $targetStamps)
+                                Hadiah siap dipakai di pesanan berikutnya.
+                            @endif
+                        </p>
+                        @if ($order->used_reward)
+                            <p class="section-caption">Pesanan ini memakai hadiah stempel.</p>
+                        @endif
+                    </div>
+                @endif
                 @if ($reviewableItems->isNotEmpty())
                     <x-button href="#ulasan-pesanan">Beri ulasan</x-button>
                 @endif
