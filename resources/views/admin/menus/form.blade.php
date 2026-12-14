@@ -56,6 +56,9 @@
                 <img class="seller-menu-image" src="{{ asset('storage/'.$menu->image) }}" alt="Foto {{ $menu->name }} saat ini" width="160" height="120">
             @endif
             <input class="field" id="menu-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+            @error('image')
+                <p class="field-error">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="seller-statuses">
