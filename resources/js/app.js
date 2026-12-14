@@ -7,3 +7,4 @@ import './loyalty';
 import './delivery';
 import './queue';
 import './queue-board';
+import './payment';

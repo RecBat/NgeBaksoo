@@ -73,21 +73,23 @@
             @endforelse
         </section>
 
-        <section class="panel seller-card" aria-labelledby="low-stock">
-            <h2 id="low-stock">Stok menipis <span class="section-caption">(≤ {{ $lowStockLimit }})</span></h2>
-            @forelse ($lowStock as $menu)
-                @if ($loop->first)<ul class="seller-plain-list">@endif
+        <section class="panel seller-card" aria-labelledby="menu-stock">
+            <h2 id="menu-stock">Stok produk</h2>
+            @forelse ($stockMenus as $menu)
+                @if ($loop->first)<ul class="seller-plain-list seller-stock-list" tabindex="0">@endif
                 <li>
                     <a class="text-link" href="{{ route('admin.menus.edit', $menu) }}">{{ $menu->name }}</a>
                     @if ($menu->stock <= 0)
                         <x-status-badge>Habis</x-status-badge>
-                    @else
+                    @elseif ($menu->stock <= $lowStockLimit)
                         <x-status-badge variant="warning">Sisa {{ $menu->stock }}</x-status-badge>
+                    @else
+                        <strong>{{ $menu->stock }}</strong>
                     @endif
                 </li>
                 @if ($loop->last)</ul>@endif
             @empty
-                <p class="section-caption">Semua stok aman.</p>
+                <p class="section-caption">Belum ada produk.</p>
             @endforelse
         </section>
     </div>

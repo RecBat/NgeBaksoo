@@ -54,7 +54,7 @@ class DashboardController extends Controller
             'statusCounts' => $statusCounts,
             'topMenus' => $topMenus,
             'recentOrders' => Order::with('salesChannel', 'payment')->latest()->limit(10)->get(),
-            'lowStock' => Menu::where('stock', '<=', self::LOW_STOCK)->orderBy('stock')->get(),
+            'stockMenus' => Menu::orderBy('stock')->orderBy('name')->get(),
             'lowStockLimit' => self::LOW_STOCK
         ]);
     }

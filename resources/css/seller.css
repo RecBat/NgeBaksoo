@@ -82,6 +82,7 @@ ol.seller-plain-list { padding-inline-start: 1.25rem; list-style: decimal; }
 
 /* ---- Tables (menus, channels) ---- */
 .seller-table-wrap { overflow-x: auto; }
+.seller-stock-list { max-height: 15rem; overflow-y: auto; padding-right: var(--space-2); }
 .seller-table { width: 100%; border-collapse: collapse; }
 
 .seller-table :is(th, td) {
