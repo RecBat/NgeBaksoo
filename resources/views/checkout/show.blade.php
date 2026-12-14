@@ -1,4 +1,5 @@
 <x-layout title="Pembayaran" :cart-count="$cartCount" :inline-errors="['cust_name', 'cust_phone', 'type']">
+    @php($rewardAmount = (int) collect($lines)->min('unitPrice'))
     <div class="order-page">
         <header class="order-page__heading">
             <a class="text-link" href="{{ route('cart.show') }}">← Kembali ke keranjang</a>
@@ -27,6 +28,18 @@
                         @error('cust_phone') aria-invalid="true" aria-describedby="checkout-phone-error" @enderror>
                     <x-field-error name="cust_phone" id="checkout-phone-error" />
                 </div>
+
+                <section class="loyalty" data-loyalty data-url="{{ route('loyalty.show') }}"
+                    data-target="{{ \App\Services\LoyaltyService::TARGET }}" aria-labelledby="loyalty-title">
+                    <h3 id="loyalty-title">Kartu stempel</h3>
+                    <p class="section-caption">Dapat 1 stempel setiap pesanan selesai. Kumpulkan {{ \App\Services\LoyaltyService::TARGET }} stempel untuk item termurah gratis.</p>
+                    <x-stamp-card :stamps="0" :target="\App\Services\LoyaltyService::TARGET" />
+                    <p class="section-caption" data-loyalty-status role="status" aria-live="polite">Masukkan nomor telepon untuk melihat stempelmu.</p>
+                    <label class="choice" data-loyalty-reward hidden>
+                        <input type="checkbox" name="used_reward" value="1" @checked(old('used_reward'))>
+                        <span>Pakai hadiah stempel: item termurah gratis (−<x-price :amount="$rewardAmount" />)</span>
+                    </label>
+                </section>
 
                 <fieldset class="option-group" @error('type') aria-describedby="checkout-type-error" @enderror>
                     <legend>Cara menerima pesanan</legend>
@@ -58,7 +71,7 @@
                     @endforeach
                 </ul>
 
-                <x-order-totals :subtotal="$subtotal" :discount="$discount" label="Total pembayaran" />
+                <x-order-totals :subtotal="$subtotal" :discount="$discount" :reward="$rewardAmount" label="Total pembayaran" />
                 <x-button type="submit" form="checkout-form">Buat pesanan</x-button>
             </aside>
         </div>
