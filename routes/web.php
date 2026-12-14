@@ -10,6 +10,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\LoyaltyController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderTrackingController;
+use App\Http\Controllers\QueueBoardController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,10 @@ Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.s
 Route::get('/order/{order}', [OrderTrackingController::class, 'show'])->name('order.show');
 Route::post('/order/{order}/review', [ReviewController::class, 'store'])->name('review.store');
 Route::get('/order/{order}/status', [OrderTrackingController::class, 'status'])->middleware('throttle:60,1')->name('order.status');
+
+// Layar antrian
+Route::get('/antrian', [QueueBoardController::class, 'show'])->name('queue.board');
+Route::get('/antrian/data', [QueueBoardController::class, 'data'])->middleware('throttle:60,1')->name('queue.board.data');
 
 // Loyalty
 Route::get('/loyalty', [LoyaltyController::class, 'show'])->name('loyalty.show')->middleware('throttle:30,1');

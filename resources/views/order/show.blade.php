@@ -27,6 +27,10 @@
             <p class="section-caption">Simpan halaman ini untuk melihat perkembangan pesananmu.</p>
         </header>
 
+        @if ($queue)
+            <x-queue-card :queue="$queue" :status="$order->status" :url="route('order.status', $order, false)" />
+        @endif
+
         <div class="cart-layout">
             <section class="panel order-summary" aria-labelledby="order-status-title">
                 <h2 id="order-status-title">{{ $statuses[$order->status] ?? 'Status belum tersedia' }}</h2>

@@ -5,3 +5,5 @@ import './cart';
 import './item-dialog';
 import './loyalty';
 import './delivery';
+import './queue';
+import './queue-board';
