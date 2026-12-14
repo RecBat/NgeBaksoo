@@ -1,5 +1,14 @@
-<x-layout title="Pembayaran" :cart-count="$cartCount" :inline-errors="['cust_name', 'cust_phone', 'type']">
-    @php($rewardAmount = (int) collect($lines)->min('unitPrice'))
+@php
+    $rewardAmount = (int) collect($lines)->min('unitPrice');
+
+    // Sama dengan Cart::discount(): promo gratis ongkir hanya berlaku kalau pesanan diantar.
+    $deliveryDiscount = $discount;
+    if ($promo && $promo->type === 'free_shipping' && $subtotal >= $promo->min_spend) {
+        $deliveryDiscount = $deliveryFee;
+    }
+@endphp
+
+<x-layout title="Pembayaran" :cart-count="$cartCount" :inline-errors="['cust_name', 'cust_phone', 'type', 'address']">
     <div class="order-page">
         <header class="order-page__heading">
             <a class="text-link" href="{{ route('cart.show') }}">← Kembali ke keranjang</a>
@@ -51,12 +60,25 @@
                         <input type="radio" name="type" value="dine_in" @checked(old('type') === 'dine_in') required>
                         <span>Makan di tempat</span>
                     </label>
+                    <label class="choice">
+                        <input type="radio" name="type" value="delivery" @checked(old('type') === 'delivery') required>
+                        <span>Antar ke alamatku</span>
+                        <span class="choice__price">+<x-price :amount="$deliveryFee" /></span>
+                    </label>
                     <x-field-error name="type" id="checkout-type-error" />
                 </fieldset>
 
+                <div class="form-field" data-delivery-address @if (old('type') !== 'delivery') hidden @endif>
+                    <label for="checkout-address">Alamat pengantaran</label>
+                    <textarea class="field" id="checkout-address" name="address" rows="3" maxlength="500" autocomplete="street-address"
+                        @if (old('type') === 'delivery') required @endif
+                        @error('address') aria-invalid="true" aria-describedby="checkout-address-error" @enderror>{{ is_string(old('address')) ? old('address') : '' }}</textarea>
+                    <x-field-error name="address" id="checkout-address-error" />
+                </div>
+
                 <div>
                     <p><strong>Bayar di tempat</strong></p>
-                    <p class="section-caption">Pembayaran tunai dilakukan saat pengambilan atau makan di tempat.</p>
+                    <p class="section-caption">Pembayaran tunai dilakukan saat pengambilan, makan di tempat, atau saat pesanan tiba di alamatmu.</p>
                 </div>
 
             </form>
@@ -71,7 +93,7 @@
                     @endforeach
                 </ul>
 
-                <x-order-totals :subtotal="$subtotal" :discount="$discount" :reward="$rewardAmount" label="Total pembayaran" />
+                <x-order-totals :subtotal="$subtotal" :discount="$discount" :reward="$rewardAmount" :fee="$deliveryFee" :delivery-discount="$deliveryDiscount" label="Total pembayaran" />
                 <x-button type="submit" form="checkout-form">Buat pesanan</x-button>
             </aside>
         </div>

@@ -1,4 +1,4 @@
-import { formatRupiah } from './currency';
+import { updateTotals } from './checkout-totals';
 
 const root = document.querySelector('[data-loyalty]');
 if (root) {
@@ -8,8 +8,6 @@ if (root) {
     const card = root.querySelector('[data-stamp-card]');
     const reward = root.querySelector('[data-loyalty-reward]');
     const rewardInput = reward.querySelector('input');
-    const totalEl = document.querySelector('[data-order-total]');
-    const rewardRow = document.querySelector('[data-reward-row]');
     const target = Number(root.dataset.target);
     const validPhone = /^(\+?62|0)8\d{7,12}$/;
     let timer;
@@ -25,21 +23,12 @@ if (root) {
         card.setAttribute('aria-label', `${filled} dari ${target} stempel`);
     };
 
-    const syncTotals = () => {
-        if (!totalEl || !rewardRow) return;
-        const applied = rewardInput.checked && !reward.hidden;
-        rewardRow.hidden = !applied;
-        const base = Number(totalEl.dataset.base);
-        const discount = Number(totalEl.dataset.reward);
-        totalEl.textContent = formatRupiah(applied ? Math.max(0, base - discount) : base);
-    };
-
     const reset = (message) => {
         setStamps(0);
         status.textContent = message;
         reward.hidden = true;
         rewardInput.checked = false;
-        syncTotals();
+        updateTotals();
     };
 
     const render = ({ stamps, can_redeem: canRedeem }) => {
@@ -49,7 +38,7 @@ if (root) {
             : `Stempelmu ${stamps} dari ${target}. Kurang ${target - stamps} lagi untuk hadiah.`;
         reward.hidden = !canRedeem;
         if (!canRedeem) rewardInput.checked = false;
-        syncTotals();
+        updateTotals();
     };
 
     const check = async () => {
@@ -85,7 +74,7 @@ if (root) {
         clearTimeout(timer);
         check();
     });
-    rewardInput.addEventListener('change', syncTotals);
+    rewardInput.addEventListener('change', updateTotals);
 
     if (phoneInput.value) check();
 }
