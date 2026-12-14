@@ -21,6 +21,9 @@
                 {{ \App\Models\Order::TYPE_LABELS[$order->type] ?? 'Jenis pesanan belum tersedia' }}
                 · <x-order-time :value="$order->created_at" />
             </p>
+            @if ($order->type === 'delivery' && $order->address)
+                <p class="section-caption"><strong>Diantar ke</strong> {{ $order->address }}</p>
+            @endif
             <p class="section-caption">Simpan halaman ini untuk melihat perkembangan pesananmu.</p>
         </header>
 
@@ -33,7 +36,7 @@
                 @elseif ($order->payment?->status === 'pending')
                     <p class="section-caption">Menunggu pembayaran{{ $order->payment->method === 'cash' ? ' di tempat' : '' }}.</p>
                 @endif
-                                @if ($order->status !== 'cancelled')
+                @if ($order->status !== 'cancelled')
                     <div class="order-stamps">
                         <h3>Kartu stempel</h3>
                         <x-stamp-card :stamps="$stamps" :target="$targetStamps" />
@@ -65,6 +68,10 @@
                             :amount="$detail->price * $detail->qty" :choices="$detail->orderCustomizations->pluck('name')->all()" />
                     @endforeach
                 </ul>
+
+                @if ($order->type === 'delivery')
+                    <p class="section-caption">Total sudah termasuk ongkos kirim.</p>
+                @endif
 
                 <p class="order-paid-total"><strong>Total pesanan</strong> <x-price :amount="$order->total" /></p>
                 <x-button variant="secondary" :href="route('menu').'#daftar-menu'">Kembali ke menu</x-button>

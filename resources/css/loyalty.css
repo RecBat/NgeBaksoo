@@ -43,4 +43,4 @@
 }
 
 /* .choice dan .order-totals > div memakai display:flex, jadi atribut hidden perlu ditegaskan */
-[data-reward-row][hidden], [data-loyalty-reward][hidden] { display: none; }
+[data-reward-row][hidden], [data-fee-row][hidden], [data-discount-row][hidden], [data-loyalty-reward][hidden] { display: none; }

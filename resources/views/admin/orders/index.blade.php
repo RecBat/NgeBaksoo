@@ -47,6 +47,9 @@
                         <p class="section-caption">
                             {{ $types[$order->type] ?? $order->type }} · {{ $order->salesChannel?->name }} · <x-order-time :value="$order->created_at" />
                         </p>
+                        @if ($order->type === 'delivery')
+                            <p class="section-caption"><strong>Alamat</strong> {{ $order->address }}</p>
+                        @endif
                         <div class="seller-cash-form">
                             <x-order-status :status="$order->status" />
                             <x-order-payment-status :payment="$order->payment" />
