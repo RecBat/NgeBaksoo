@@ -26,8 +26,8 @@
         @endforeach
     </nav>
 
-    @if ($type === 'dine_in')
-        <p class="section-caption">Menampilkan antrean makan di tempat hari ini, urut nomor antrean.</p>
+    @if (isset($types[$type]))
+        <p class="section-caption">Menampilkan antrean {{ strtolower($types[$type]) }} hari ini, urut nomor antrean.</p>
     @endif
 
     @if ($orders->isEmpty())

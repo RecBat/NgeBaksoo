@@ -20,6 +20,7 @@
             @else
                 <nav class="site-nav" aria-label="Navigasi utama">
                     <a class="site-nav__menu" href="{{ route('menu') }}" @if (request()->routeIs('menu')) aria-current="page" @endif>Menu</a>
+                    <a class="site-nav__link" href="{{ route('queue.board') }}" @if (request()->routeIs('queue.board')) aria-current="page" @endif>Antrian</a>
                     <x-button variant="secondary" :href="route('cart.show')" :aria-current="request()->routeIs('cart.show') ? 'page' : null">
                         Keranjang <span class="cart-count" data-cart-count aria-label="{{ $cartCount }} item">{{ $cartCount }}</span>
                     </x-button>

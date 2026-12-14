@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\QueueService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -17,6 +18,12 @@ class Order extends Model
         'delivery' => 'Antar'
     ];
     
+    public const QUEUE_PREFIXES = [
+        'dine_in' => 'IN',
+        'pickup' => 'UP',
+        'delivery' => 'DO',
+    ];
+
     public function casts(){
         return [
             'used_reward' => 'boolean',
@@ -49,13 +56,22 @@ class Order extends Model
     }
 
     public function getQueueLabelAttribute(){
-        return $this->queue_number ?
-            'A-'.str_pad($this->queue_number, 3, '0', STR_PAD_LEFT) : null;
+        if(! $this->queue_number){
+            return null;
+        }
+
+        $prefix = self::QUEUE_PREFIXES[$this->type] ?? 'IN';
+
+        return $prefix.'-'.str_pad($this->queue_number, 3, '0', STR_PAD_LEFT);
     }
 
     public static function booted(){
         static::creating(function ($order) {
             $order->order_code ??= 'NBO' . strtoupper(Str::random(6));
+
+            if ($order->queue_number === null && isset(self::QUEUE_PREFIXES[$order->type])) {
+                $order->fill(app(QueueService::class)->next($order->type));
+            }
         });
     }
 

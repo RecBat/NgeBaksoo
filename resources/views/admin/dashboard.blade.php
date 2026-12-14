@@ -103,7 +103,10 @@
                 @foreach ($recentOrders as $order)
                     <li class="panel seller-queue__item">
                         <div>
-                            <p class="seller-queue__code"><strong>{{ $order->order_code }}</strong></p>
+                            <p class="seller-queue__code"><strong>{{ $order->queue_label ?? $order->order_code }}</strong></p>
+                            @if ($order->queue_label)
+                                <p class="section-caption">{{ $order->order_code }}</p>
+                            @endif
                             <p class="section-caption">{{ $order->cust_name }} · <x-order-time :value="$order->created_at" /></p>
                         </div>
                         <div>
