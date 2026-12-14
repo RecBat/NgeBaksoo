@@ -53,3 +53,62 @@
 @media (max-width: 38rem) {
     .seller-queue__item { padding-inline: var(--space-3); }
 }
+
+
+/* ---- Dashboard ---- */
+.seller-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-3);
+    margin-block: var(--space-3);
+}
+
+.seller-stat { padding: var(--space-3) var(--space-4); }
+.seller-stat__value { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; }
+
+.seller-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.seller-card { padding: var(--space-3) var(--space-4); }
+.seller-card h2 { margin-bottom: var(--space-2); font-size: 1.25rem; }
+.seller-card-wide h2 { margin-block: var(--space-4) var(--space-2); font-size: 1.5rem; }
+
+.seller-plain-list { display: grid; gap: var(--space-2); padding: 0; list-style: none; }
+ol.seller-plain-list { padding-inline-start: 1.25rem; list-style: decimal; }
+
+/* ---- Tables (menus, channels) ---- */
+.seller-table-wrap { overflow-x: auto; }
+.seller-table { width: 100%; border-collapse: collapse; }
+
+.seller-table :is(th, td) {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle);
+    text-align: start;
+    vertical-align: middle;
+}
+
+.seller-table thead th { font-size: .85rem; color: var(--color-text-muted); }
+.seller-table tbody th { font-weight: 700; }
+
+.seller-stock-form { display: flex; gap: var(--space-2); align-items: center; }
+.seller-stock-form .field { width: 5.5rem; }
+.seller-row-actions { display: flex; gap: var(--space-3); align-items: center; white-space: nowrap; }
+.seller-search { margin-block: var(--space-3); }
+
+/* ---- Menu form & options ---- */
+.seller-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.seller-menu-image { display: block; margin-bottom: var(--space-2); border-radius: var(--radius-sm); object-fit: cover; }
+.seller-options { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.seller-group { display: grid; gap: var(--space-3); }
+.seller-inline-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2); }
+.seller-inline-form .field { width: auto; flex: 1 1 10rem; }
+.seller-choice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.seller-danger { margin-top: var(--space-4); }
+
+@media (max-width: 38rem) {
+    .seller-form-row { grid-template-columns: 1fr; }
+}
