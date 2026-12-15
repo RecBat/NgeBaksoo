@@ -19,6 +19,8 @@
                 <x-status-badge>Habis</x-status-badge>
             @elseif ($menu->stock <= 5)
                 <x-status-badge variant="warning">Sisa {{ $menu->stock }}</x-status-badge>
+            @else
+                <span class="menu-card__stock">Stok {{ $menu->stock }}</span>
             @endif
         </div>
 

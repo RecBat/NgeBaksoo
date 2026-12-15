@@ -13,8 +13,23 @@ class Cart{
         return session(self::KEY, []);
     }
 
-    public function add(Menu $menu, int $qty, array $choiceIds, $note){
+    public function add(Menu $menu, int $qty, array $choiceIds, ?string $note = null){
         $items = $this->items();
+
+        $choiceIds = collect($choiceIds)->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
+        $note = trim((string) $note) ?: null;
+
+        foreach ($items as $i => $item){
+            $sameChoices = collect($item['choice_ids'])->map(fn ($id) => (int) $id)->sort()->values()->all() === $choiceIds;
+            $sameNote = (trim((string) ($item['note'] ?? '')) ?: null) === $note;
+
+            if ((int) $item['menu_id'] === $menu->id && $sameChoices && $sameNote){
+                $items[$i]['qty'] += $qty;
+                session([self::KEY => $items]);
+                return;
+            }
+        }
+
         $items[] = [
             'menu_id' => $menu->id,
             'qty' => $qty,
@@ -44,6 +59,7 @@ class Cart{
 
     public function lines(){
         $lines = [];
+        $items = collect($this->items());
 
         foreach ($this->items() as $i => $item){
             $menu = Menu::find($item['menu_id']);
@@ -51,6 +67,7 @@ class Cart{
 
             $choices = OptionChoice::whereIn('id', $item['choice_ids'])->get();
             $unitPrice = $menu->price + $choices->sum('extra_price');
+            $others = $items->except($i)->where('menu_id', $menu->id)->sum('qty');
 
             $lines[] = [
                 'index' => $i,
@@ -59,7 +76,9 @@ class Cart{
                 'qty' => $item['qty'],
                 'note' => $item['note'],
                 'unitPrice' => $unitPrice,
-                'subtotal' => $unitPrice * $item['qty']
+                'subtotal' => $unitPrice * $item['qty'],
+                'stock' => $menu->stock,
+                'maxQty' => max(1, $menu->stock - $others)
             ];
         }
 
