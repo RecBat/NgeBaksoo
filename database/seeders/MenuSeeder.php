@@ -6,14 +6,13 @@ use App\Models\Category;
 use App\Models\Menu;
 use App\Models\OptionChoice;
 use App\Models\OptionGroup;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class MenuSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $topping = [
@@ -70,19 +69,23 @@ class MenuSeeder extends Seeder
         foreach ($menus as [$name, $cat, $price, $stock, $desc, $groups]) {
             $category = Category::where('name', $cat)->firstOrFail();
 
-            $menu = Menu::updateOrCreate(
-                ['name' => $name],
-                [
-                    'category_id' => $category->id,
-                    'price' => $price,
-                    'stock' => $stock,
-                    'description' => $desc
-                ]
-            );
+            $attributes = [
+                'category_id' => $category->id,
+                'price' => $price,
+                'stock' => $stock,
+                'description' => $desc
+            ];
+
+            $image = $this->seedImage($name);
+            if ($image !== null) {
+                $attributes['image'] = $image;
+            }
+
+            $menu = Menu::updateOrCreate(['name' => $name], $attributes);
 
             foreach ($groups as [$groupName, $required, $multiple, $choices]) {
                 $group = OptionGroup::updateOrCreate(
-                    ['menu_id' => $menu->id, 'name' =>$groupName],
+                    ['menu_id' => $menu->id, 'name' => $groupName],
                     ['is_required' => $required, 'is_multiple' => $multiple]
                 );
 
@@ -94,5 +97,27 @@ class MenuSeeder extends Seeder
                 }
             }
         }
+    }
+
+    /**
+     * Cari foto di database/seeders/images/menus/ berdasarkan nama menu
+     * (mis. "Bakso Urat Komplit" -> bakso-urat-komplit.jpg),
+     * salin ke storage publik, dan kembalikan path-nya.
+     */
+    private function seedImage(string $menuName): ?string
+    {
+        $slug = Str::slug($menuName);
+
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+            $file = "{$slug}.{$ext}";
+            $source = database_path("seeders/images/menus/{$file}");
+
+            if (File::exists($source)) {
+                Storage::disk('public')->put("menus/{$file}", File::get($source));
+                return "menus/{$file}";
+            }
+        }
+
+        return null;
     }
 }
