@@ -15,26 +15,55 @@ NgeBaksoo adalah sistem pemesanan berbasis web untuk usaha bakso. Pelanggan bisa
 
 Pembayaran masih simulasi: pesanan langsung tercatat lunas saat checkout, tanpa terhubung ke penyedia pembayaran.
 
-**Dibuat dengan:** PHP 8.2+, Laravel 11, Blade, Bootstrap, Vite, dan SQLite.
+**Dibuat dengan:** PHP 8.2+, Laravel 11, Blade, Bootstrap, Vite, dan MySQL.
+
+## Tentang demo
+
+Aplikasi ini dijalankan secara lokal dengan data contoh dari seeder (menu, promo, dan akun admin). Nama dan pesanan pada screenshot hanya contoh.
+
+## Screenshot
+
+| Menu | Status pesanan |
+| --- | --- |
+| ![Menu di ponsel](docs/screenshot/menu-mobile.png) | ![Status pesanan di ponsel](docs/screenshot/order-mobile.png) |
+
+![Dasbor admin di desktop](docs/screenshot/dashboard-desktop.png)
+
+[Lihat tampilan menu di desktop](docs/screenshot/menu-desktop.png)
 
 ## Menjalankan secara lokal
 
-Siapkan PHP 8.2+, Composer, Node.js, dan npm.
+Gunakan PHP 8.2+, Composer, Node.js, npm, dan MySQL. Buat database `ngebaksoo`, lalu pasang dependensi:
 
 ```sh
-git clone https://github.com/RecBat/NgeBaksoo.git
-cd NgeBaksoo
 composer install
 npm ci
+```
+
+Siapkan konfigurasi dan database:
+
+```sh
 cp .env.example .env
 php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
+```
+
+Jalankan aplikasi:
+
+```sh
 npm run build
 php artisan serve
 ```
 
-Jawab **yes** jika diminta membuat database SQLite. Setelah itu buka [localhost:8000](http://localhost:8000).
+Buka [localhost:8000](http://localhost:8000).
+
+## Pemeriksaan
+
+```sh
+php artisan test
+npm run build
+```
 
 ## Akun admin demo
 
@@ -43,12 +72,6 @@ Hanya untuk pengembangan lokal. Ganti sebelum aplikasi dipasang di server.
 | URL | Email | Kata sandi |
 | --- | --- | --- |
 | `/admin/login` | `admin@ngebaksoo.test.id` | `admin123` |
-
-## Pengujian
-
-```sh
-php artisan test
-```
 
 ## Dokumentasi
 
