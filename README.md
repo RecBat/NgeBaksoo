@@ -42,14 +42,27 @@ composer install
 npm ci
 ```
 
-Siapkan konfigurasi dan database:
+Siapkan file konfigurasi:
 
 ```sh
-cp .env.example .env
+cp env.example .env
+```
+
+Jika perintah `cp` tidak bisa digunakan (misalnya di Command Prompt Windows), gunakan:
+
+```bat
+copy env.example .env
+```
+
+Siapkan kunci aplikasi dan database:
+
+```sh
 php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
 ```
+
+Jika database belum dibuat, pilih **Yes** saat `php artisan migrate --seed` menanyakan apakah database ingin dibuat. Pastikan server MySQL sudah berjalan.
 
 Jalankan aplikasi:
 
@@ -59,13 +72,6 @@ php artisan serve
 ```
 
 Buka [localhost:8000](http://localhost:8000).
-
-## Pemeriksaan
-
-```sh
-php artisan test
-npm run build
-```
 
 ## Akun admin demo
 
