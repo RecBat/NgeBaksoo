@@ -27,7 +27,9 @@ Aplikasi ini dijalankan secara lokal dengan data contoh dari seeder (menu, promo
 | --- | --- |
 | ![Menu di ponsel](docs/screenshot/menu-mobile.png) | ![Status pesanan di ponsel](docs/screenshot/order-mobile.png) |
 
-![Dasbor admin di desktop](docs/screenshot/dashboard-desktop.png)
+| Dasbor admin |
+| --- |
+| ![Dasbor admin di desktop](docs/screenshot/dashboard-desktop.png) |
 
 [Lihat tampilan menu di desktop](docs/screenshot/menu-desktop.png)
 

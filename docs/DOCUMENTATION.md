@@ -24,7 +24,7 @@ NgeBaksoo adalah aplikasi web pemesanan bakso berbasis Laravel 11. Pengguna terd
 | `/admin/antrian` | Antrian hari ini |
 | `/admin/menus` | Tambah, ubah, hapus menu, stok, dan pilihan tambahan |
 
-Menu yang sudah pernah dipesan tidak bisa dihapus. Atur stoknya menjadi 0.
+Menu yang sudah pernah dipesan tidak bisa dihapus, termasuk jika pesanannya dibatalkan, karena riwayat pesanan tetap disimpan. Untuk berhenti menjualnya, atur stok menjadi 0.
 
 ![Daftar pesanan admin](screenshot/admin-orders-desktop.png)
 
@@ -155,4 +155,3 @@ VITE_APP_NAME="${APP_NAME}"
 
 ## 10. Batasan Saat Ini
 - Pembayaran langsung dicatat `paid`, tanpa verifikasi ke penyedia pembayaran.
-- Route konfirmasi pembayaran belum memiliki method di controller.
