@@ -84,7 +84,7 @@ Pengujian manual lewat website:
 | Ulasan | Beri ulasan setelah status `done`, lalu ulas menu yang sama lagi | Ulasan pertama tersimpan, yang kedua tidak bisa |
 
 ## 9. Konfigurasi .env
-Salin `.env.example` menjadi `.env`, buat database MySQL sesuai `DB_DATABASE`, lalu jalankan `php artisan key:generate`.
+Jika cp dan copy tetap tidak bisa, Salin `.env.example` menjadi `.env`, buat database MySQL sesuai `DB_DATABASE`, lalu jalankan `php artisan key:generate`.
 
 ```env
 APP_NAME=Laravel
