@@ -83,4 +83,6 @@ Hanya untuk pengembangan lokal. Ganti sebelum aplikasi dipasang di server.
 
 ## Dokumentasi
 
-Panduan pengguna, alur pesanan, aturan bisnis, dan diagram database ada di [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
+Panduan pengguna, alur pesanan, aturan bisnis, dan diagram database ada di :
+- Versi lengkap (PDF): [Dokumentasi-NgeBaksoo.pdf](docs/Dokumentasi-NgeBaksoo.pdf)
+- Versi Markdown: [DOCUMENTATION.md](docs/DOCUMENTATION.md)
